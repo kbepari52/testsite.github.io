@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova — the all-in-one platform to ship faster, measure everything and scale without friction.">
+<title>Nova — Ship faster. Build better.</title>
+
+<style>
+/* ============================================================
+   1. TOKENS & RESET
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --max:1160px;
+  --radius:20px;
+  --ease:cubic-bezier(.22,.8,.28,1);
+
+  /* dark theme (default) */
+  --bg:#07070c;
+  --bg-soft:#0b0b14;
+  --surface:rgba(255,255,255,.045);
+  --surface-2:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.10);
+  --border-strong:rgba(255,255,255,.22);
+  --text:#eef0f7;
+  --muted:#9b9db6;
+  --accent:#7c5cff;
+  --accent-2:#00e5c0;
+  --accent-3:#ff4d8d;
+  --glow:rgba(124,92,255,.45);
+  --nav-bg:rgba(9,9,16,.72);
+  --shadow:0 30px 70px -28px rgba(0,0,0,.85);
+}
+
+html[data-theme="light"]{
+  --bg:#f5f6fb;
+  --bg-soft:#ffffff;
+  --surface:rgba(255,255,255,.78);
+  --surface-2:rgba(255,255,255,.98);
+  --border:rgba(16,18,45,.10);
+  --border-strong:rgba(16,18,45,.22);
+  --text:#111330;
+  --muted:#5b5f7d;
+  --accent:#5b3df5;
+  --accent-2:#009e88;
+  --accent-3:#e03b74;
+  --glow:rgba(91,61,245,.25);
+  --nav-bg:rgba(255,255,255,.78);
+  --shadow:0 30px 70px -30px rgba(30,34,90,.28);
+}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+body{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background .45s var(--ease), color .45s var(--ease);
+}
+
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+::selection{background:var(--accent);color:#fff}
+
+/* Custom scrollbar */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:20px}
+
+/* ============================================================
+   2. LAYOUT HELPERS
+   ============================================================ */
+.container{
+  width:100%;
+  max-width:var(--max);
+  margin-inline:auto;
+  padding-inline:24px;
+}
+
+section{
+  position:relative;
+  padding-block:clamp(70px,9vw,130px);
+  scroll-margin-top:90px;
+}
+
+.grad-text{
+  background:linear-gradient(100deg,var(--accent) 0%,var(--accent-2) 55%,var(--accent-3) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent-2);
+  padding:7px 14px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  margin-bottom:22px;
+}
+.eyebrow::before{
+  content:"";
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent-2);
+  box-shadow:0 0 12px var(--accent-2);
+}
+
+.section-head{
+  max-width:660px;
+  margin:0 auto clamp(48px,6vw,70px);
+  text-align:center;
+}
+.section-head h2{
+  font-size:clamp(1.9rem,4.4vw,3rem);
+  line-height:1.15;
+  letter-spacing:-.03em;
+  font-weight:800;
+  margin-bottom:16px;
+}
+.section-head p{color:var(--muted);font-size:clamp(.98rem,1.4vw,1.08rem)}
+
+/* ============================================================
+   3. BUTTONS
+   ============================================================ */
+.btn{
+  --btn-bg:var(--surface-2);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 26px;
+  border-radius:999px;
+  font-weight:650;
+  font-size:.94rem;
+  border:1px solid var(--border);
+  background:var(--btn-bg);
+  color:var(--text);
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease),
+             border-color .3s var(--ease), background .3s var(--ease);
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--border-strong)}
+.btn:active{transform:translateY(0) scale(.985)}
+
+.btn-primary{
+  background:linear-gradient(120deg,var(--accent),var(--accent-3));
+  border-color:transparent;
+  color:#fff;
+  box-shadow:0 10px 30px -10px var(--glow);
+}
+.btn-primary:hover{box-shadow:0 18px 42px -12px var(--glow)}
+.btn-primary::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.45) 50%,transparent 80%);
+  transform:translateX(-120%);
+  transition:transform .7s var(--ease);
+}
+.btn-primary:hover::after{transform:translateX(120%)}
+
+.btn-ghost{background:transparent}
+.btn-ghost:hover{background:var(--surface)}
+
+/* ============================================================
+   4. TOP PROGRESS BAR
+   ============================================================ */
+#progress{
+  position:fixed;
+  top:0;left:0;
+  height:3px;width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
+  z-index:1000;
+  transition:width .1s linear;
+}
+
+/* ============================================================
+   5. NAVBAR
+   ============================================================ */
+.nav{
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:900;
+  transition:background .35s var(--ease), border-color .35s var(--ease),
+             box-shadow .35s var(--ease), backdrop-filter .35s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:var(--nav-bg);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom-color:var(--border);
+  box-shadow:0 10px 40px -24px rgba(0,0,0,.6);
+}
+
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+  height:72px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:1.18rem;
+  letter-spacing:-.02em;
+}
+.logo-mark{
+  width:32px;height:32px;
+  display:grid;place-items:center;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-3));
+  color:#fff;
+  font-size:.95rem;
+  box-shadow:0 8px 22px -8px var(--glow);
+}
+
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{
+  padding:9px 15px;
+  border-radius:999px;
+  font-size:.92rem;
+  font-weight:550;
+  color:var(--muted);
+  transition:color .25s, background .25s;
+}
+.nav-links a:hover{color:var(--text);background:var(--surface)}
+
+.nav-actions{display:flex;align-items:center;gap:10px}
+
+.theme-toggle{
+  width:40px;height:40px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--surface);
+  font-size:1rem;
+  transition:transform .4s var(--ease), border-color .3s, background .3s;
+}
+.theme-toggle:hover{transform:rotate(25deg) scale(1.06);border-color:var(--border-strong)}
+
+.hamburger{
+  display:none;
+  width:42px;height:42px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  padding:11px 10px;
+}
+.hamburger span{
+  display:block;
+  height:2px;
+  border-radius:2px;
+  background:var(--text);
+  transition:transform .35s var(--ease), opacity .25s;
+}
+.hamburger span + span{margin-top:5px}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============================================================
+   6. HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  padding-top:clamp(130px,17vw,190px);
+  padding-bottom:clamp(70px,9vw,120px);
+  overflow:hidden;
+  isolation:isolate;
+}
+
+#heroCanvas{
+  position:absolute;
+  inset:0;
+  width:100%;height:100%;
+  z-index:-2;
+  opacity:.9;
+}
+
+.blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  pointer-events:none;
+  z-index:-3;
+  opacity:.55;
+}
+.blob.b1{
+  width:520px;height:520px;
+  background:var(--accent);
+  top:-160px;left:-140px;
+  animation:float1 16s ease-in-out infinite;
+}
+.blob.b2{
+  width:460px;height:460px;
+  background:var(--accent-3);
+  top:80px;right:-180px;
+  animation:float2 19s ease-in-out infinite;
+}
+.blob.b3{
+  width:380px;height:380px;
+  background:var(--accent-2);
+  bottom:-200px;left:35%;
+  opacity:.35;
+  animation:float1 22s ease-in-out infinite reverse;
+}
+@keyframes float1{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(50px,60px) scale(1.12)}
+}
+@keyframes float2{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(-60px,45px) scale(1.08)}
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:clamp(36px,5vw,68px);
+  align-items:center;
+}
+
+.hero h1{
+  font-size:clamp(2.3rem,5.6vw,4.1rem);
+  line-height:1.06;
+  letter-spacing:-.045em;
+  font-weight:850;
+  margin-bottom:22px;
+}
+.hero p.lead{
+  font-size:clamp(1rem,1.5vw,1.15rem);
+  color:var(--muted);
+  max-width:540px;
+  margin-bottom:34px;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:38px}
+
+.hero-trust{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  font-size:.86rem;
+  color:var(--muted);
+}
+.avatars{display:flex}
+.avatars span{
+  width:32px;height:32px;
+  border-radius:50%;
+  border:2px solid var(--bg);
+  margin-left:-10px;
+  display:grid;place-items:center;
+  font-size:.72rem;
+  font-weight:700;
+  color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-3));
+}
+.avatars span:first-child{margin-left:0}
+.avatars span:nth-child(2){background:linear-gradient(135deg,var(--accent-2),var(--accent))}
+.avatars span:nth-child(3){background:linear-gradient(135deg,var(--accent-3),var(--accent-2))}
+.avatars span:nth-child(4){background:linear-gradient(135deg,#ffb648,var(--accent-3))}
+
+.stars{color:#ffc247;letter-spacing:2px}
+
+/* Hero mock dashboard */
+.hero-visual{position:relative;perspective:1400px}
+.mockup{
+  position:relative;
+  border-radius:24px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  backdrop-filter:blur(22px) saturate(150%);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:var(--shadow);
+  padding:20px;
+  transform:rotateY(-11deg) rotateX(6deg) translateZ(0);
+  transition:transform .8s var(--ease);
+  animation:mockFloat 7s ease-in-out infinite;
+}
+.hero-visual:hover .mockup{transform:rotateY(0) rotateX(0) scale(1.015)}
+@keyframes mockFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -14px}
+}
+
+.mock-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:18px;
+}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--border-strong)}
+.dots i:nth-child(1){background:#ff5f57}
+.dots i:nth-child(2){background:#febc2e}
+.dots i:nth-child(3){background:#28c840}
+.mock-title{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+.mock-kpis{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:18px;
+}
+.kpi{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:11px 12px;
+}
+.kpi small{display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.kpi strong{font-size:1.05rem;letter-spacing:-.02em}
+.kpi .up{color:var(--accent-2);font-size:.72rem;font-weight:700}
+
+.chart{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  height:120px;
+  padding:12px;
+  border-radius:14px;
+  background:
+    repeating-linear-gradient(to top,var(--border) 0 1px,transparent 1px 30px),
+    var(--surface-2);
+  border:1px solid var(--border);
+}
+.bar{
+  flex:1;
+  height:var(--h);
+  border-radius:6px 6px 3px 3px;
+  background:linear-gradient(to top,var(--accent),var(--accent-2));
+  transform-origin:bottom;
+  animation:grow .9s var(--ease) both;
+  animation-delay:var(--d,0s);
+  opacity:.9;
+}
+.bar:nth-child(odd){background:linear-gradient(to top,var(--accent-3),var(--accent))}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+.float-badge{
+  position:absolute;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:11px 16px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);
+  font-size:.82rem;
+  font-weight:600;
+  white-space:nowrap;
+}
+.float-badge .pip{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--accent-2);
+  box-shadow:0 0 10px var(--accent-2);
+}
+.fb-1{top:-18px;left:-26px;animation:mockFloat 6s ease-in-out infinite .4s}
+.fb-2{bottom:-20px;right:-14px;animation:mockFloat 8s ease-in-out infinite .8s}
+.fb-2 .pip{background:var(--accent-3);box-shadow:0 0 10px var(--accent-3)}
+
+/* ============================================================
+   7. LOGO MARQUEE
+   ============================================================ */
+.marquee{
+  overflow:hidden;
+  border-block:1px solid var(--border);
+  padding-block:22px;
+  background:var(--bg-soft);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+.marquee-track{
+  display:flex;
+  gap:64px;
+  width:max-content;
+  animation:scrollX 32s linear infinite;
+}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{
+  font-size:1.05rem;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--muted);
+  opacity:.6;
+  transition:opacity .3s, color .3s;
+}
+.marquee span:hover{opacity:1;color:var(--text)}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ============================================================
+   8. FEATURES
+   ============================================================ */
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:22px;
+}
+.card{
+  position:relative;
+  padding:30px 26px;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  background:var(--surface);
+  backdrop-filter:blur(14px);
+  overflow:hidden;
+  transition:transform .45s var(--ease), border-color .45s var(--ease),
+             box-shadow .45s var(--ease), background .45s var(--ease);
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(140deg,var(--accent),transparent 40%,transparent 60%,var(--accent-2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:0;
+  transition:opacity .45s var(--ease);
+  pointer-events:none;
+}
+.card:hover{
+  transform:translateY(-7px);
+  background:var(--surface-2);
+  box-shadow:0 26px 50px -30px var(--glow);
+}
+.card:hover::before{opacity:1}
+
+.card-icon{
+  width:50px;height:50px;
+  display:grid;place-items:center;
+  border-radius:14px;
+  font-size:1.35rem;
+  margin-bottom:20px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-3));
+  box-shadow:0 12px 26px -14px var(--glow);
+  transition:transform .45s var(--ease);
+}
+.card:nth-child(2) .card-icon{background:linear-gradient(135deg,var(--accent-2),var(--accent))}
+.card:nth-child(3) .card-icon{background:linear-gradient(135deg,var(--accent-3),#ffb648)}
+.card:nth-child(4) .card-icon{background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.card:nth-child(5) .card-icon{background:linear-gradient(135deg,var(--accent-2),var(--accent-3))}
+.card:nth-child(6) .card-icon{background:linear-gradient(135deg,#ffb648,var(--accent))}
+.card:hover .card-icon{transform:translateY(-3px) rotate(-7deg) scale(1.06)}
+
+.card h3{font-size:1.13rem;font-weight:700;letter-spacing:-.015em;margin-bottom:9px}
+.card p{color:var(--muted);font-size:.94rem}
+
+/* ============================================================
+   9. STATS
+   ============================================================ */
+.stats{
+  border-block:1px solid var(--border);
+  background:var(--bg-soft);
+  padding-block:clamp(50px,6vw,74px);
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:32px;
+  text-align:center;
+}
+.stat-value{
+  font-size:clamp(2.1rem,4.6vw,3.1rem);
+  font-weight:850;
+  letter-spacing:-.045em;
+  line-height:1;
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.stat-label{
+  margin-top:10px;
+  font-size:.85rem;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-weight:600;
+}
+
+/* ============================================================
+   10. SHOWCASE / TABS
+   ============================================================ */
+.tabs{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:7px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  width:fit-content;
+  margin:0 auto 38px;
+}
+.tab-btn{
+  padding:11px 24px;
+  border-radius:999px;
+  font-size:.9rem;
+  font-weight:650;
+  color:var(--muted);
+  transition:color .3s, background .3s, box-shadow .3s;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{
+  color:#fff;
+  background:linear-gradient(120deg,var(--accent),var(--accent-3));
+  box-shadow:0 10px 24px -12px var(--glow);
+}
+
+.tab-panel{
+  display:none;
+  border-radius:24px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  padding:clamp(24px,4vw,44px);
+  animation:fadeUp .55s var(--ease);
+}
+.tab-panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.panel-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(26px,4vw,50px);
+  align-items:center;
+}
+.panel-grid h3{
+  font-size:clamp(1.35rem,2.6vw,1.85rem);
+  letter-spacing:-.025em;
+  font-weight:780;
+  margin-bottom:14px;
+  line-height:1.25;
+}
+.panel-grid p{color:var(--muted);margin-bottom:22px}
+.checklist{list-style:none;display:grid;gap:12px}
+.checklist li{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  font-size:.94rem;
+}
+.checklist li::before{
+  content:"✓";
+  flex:0 0 22px;
+  height:22px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  font-size:.72rem;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  margin-top:2px;
+}
+
+.panel-visual{
+  border-radius:18px;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  padding:22px;
+  min-height:250px;
+  display:grid;
+  place-content:center;
+  gap:14px;
+  position:relative;
+  overflow:hidden;
+}
+.panel-visual::after{
+  content:"";
+  position:absolute;
+  inset:auto -40% -60% -40%;
+  height:180px;
+  background:radial-gradient(closest-side,var(--glow),transparent);
+  pointer-events:none;
+}
+.mini-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 14px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  font-size:.85rem;
+  position:relative;
+  z-index:1;
+  transition:transform .35s var(--ease), border-color .3s;
+}
+.mini-row:hover{transform:translateX(6px);border-color:var(--border-strong)}
+.mini-dot{
+  width:26px;height:26px;flex:0 0 26px;
+  border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+}
+.mini-row b{font-weight:650}
+.mini-row small{margin-left:auto;color:var(--muted)}
+
+/* ============================================================
+   11. TESTIMONIALS
+   ============================================================ */
+.slider{overflow:hidden;border-radius:24px}
+.slides{
+  display:flex;
+  transition:transform .65s var(--ease);
+}
+.slide{
+  flex:0 0 100%;
+  padding:clamp(28px,5vw,52px);
+  border-radius:24px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  text-align:center;
+}
+.quote-mark{
+  font-size:3.4rem;
+  line-height:.6;
+  color:var(--accent);
+  opacity:.45;
+  font-family:Georgia,serif;
+  margin-bottom:16px;
+}
+.slide blockquote{
+  font-size:clamp(1.05rem,2vw,1.4rem);
+  line-height:1.55;
+  font-weight:500;
+  letter-spacing:-.015em;
+  max-width:760px;
+  margin:0 auto 26px;
+}
+.who{display:flex;align-items:center;justify-content:center;gap:13px}
+.who .avatar{
+  width:46px;height:46px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-3));
+}
+.who .name{font-weight:700;font-size:.95rem;text-align:left}
+.who .role{color:var(--muted);font-size:.82rem;text-align:left}
+
+.slider-dots{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  margin-top:26px;
+}
+.slider-dots button{
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--border-strong);
+  transition:width .35s var(--ease), background .35s;
+}
+.slider-dots button.active{
+  width:28px;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+}
+
+/* ============================================================
+   12. FAQ ACCORDION
+   ============================================================ */
+.faq-wrap{max-width:820px;margin-inline:auto;display:grid;gap:14px}
+.faq-item{
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--surface);
+  overflow:hidden;
+  transition:border-color .35s, background .35s;
+}
+.faq-item.open{border-color:var(--border-strong);background:var(--surface-2)}
+.faq-q{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:20px 22px;
+  text-align:left;
+  font-weight:650;
+  font-size:1rem;
+  transition:color .3s;
+}
+.faq-q:hover{color:var(--accent-2)}
+.faq-icon{
+  flex:0 0 26px;
+  height:26px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:1px solid var(--border);
+  font-size:1rem;
+  line-height:1;
+  transition:transform .4s var(--ease), background .35s, color .35s;
+}
+.faq-item.open .faq-icon{
+  transform:rotate(135deg);
+  background:linear-gradient(135deg,var(--accent),var(--accent-3));
+  color:#fff;
+  border-color:transparent;
+}
+.faq-a{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .45s var(--ease);
+}
+.faq-a p{
+  padding:0 22px 22px;
+  color:var(--muted);
+  font-size:.94rem;
+}
+
+/* ============================================================
+   13. CONTACT / CTA
+   ============================================================ */
+.cta-box{
+  position:relative;
+  border-radius:28px;
+  border:1px solid var(--border);
+  background:
+    radial-gradient(120% 140% at 0% 0%, var(--glow), transparent 55%),
+    radial-gradient(120% 140% at 100% 100%, rgba(0,229,192,.22), transparent 55%),
+    var(--surface);
+  padding:clamp(30px,5vw,58px);
+  overflow:hidden;
+  backdrop-filter:blur(16px);
+}
+.cta-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(30px,5vw,60px);
+  align-items:center;
+}
+.cta-grid h2{
+  font-size:clamp(1.8rem,3.8vw,2.6rem);
+  line-height:1.14;
+  letter-spacing:-.035em;
+  font-weight:820;
+  margin-bottom:16px;
+}
+.cta-grid p{color:var(--muted);margin-bottom:26px}
+
+.field{margin-bottom:16px}
+.field label{
+  display:block;
+  font-size:.8rem;
+  font-weight:650;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+.field input,
+.field textarea{
+  width:100%;
+  padding:13px 16px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--bg-soft);
+  color:var(--text);
+  font-size:.94rem;
+  transition:border-color .3s, box-shadow .3s, background .3s;
+  resize:vertical;
+}
+.field textarea{min-height:110px}
+.field input::placeholder,
+.field textarea::placeholder{color:var(--muted);opacity:.7}
+.field input:focus,
+.field textarea:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px var(--glow);
+}
+.field.error input,
+.field.error textarea{border-color:var(--accent-3);box-shadow:0 0 0 4px rgba(255,77,141,.18)}
+.err-msg{
+  display:block;
+  min-height:16px;
+  margin-top:6px;
+  font-size:.78rem;
+  color:var(--accent-3);
+  opacity:0;
+  transform:translateY(-4px);
+  transition:opacity .25s, transform .25s;
+}
+.field.error .err-msg{opacity:1;transform:none}
+
+.form-status{
+  margin-top:14px;
+  font-size:.88rem;
+  font-weight:600;
+  color:var(--accent-2);
+  min-height:20px;
+  opacity:0;
+  transition:opacity .35s;
+}
+.form-status.show{opacity:1}
+
+/* ============================================================
+   14. FOOTER
+   ============================================================ */
+footer{
+  border-top:1px solid var(--border);
+  padding-block:54px 30px;
+  background:var(--bg-soft);
+}
+.foot-grid{
+  display:grid;
+  grid-template-columns:1.6fr repeat(3,1fr);
+  gap:38px;
+  margin-bottom:44px;
+}
+.foot-brand p{color:var(--muted);font-size:.92rem;margin-top:14px;max-width:300px}
+.foot-col h4{
+  font-size:.8rem;
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  color:var(--muted);
+  margin-bottom:16px;
+  font-weight:700;
+}
+.foot-col a{
+  display:block;
+  padding:6px 0;
+  font-size:.92rem;
+  color:var(--muted);
+  transition:color .25s, transform .25s;
+}
+.foot-col a:hover{color:var(--text);transform:translateX(4px)}
+
+.foot-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+  padding-top:26px;
+  border-top:1px solid var(--border);
+  font-size:.85rem;
+  color:var(--muted);
+}
+.socials{display:flex;gap:10px}
+.socials a{
+  width:36px;height:36px;
+  display:grid;place-items:center;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  transition:transform .3s var(--ease), border-color .3s, background .3s;
+  font-size:.8rem;
+}
+.socials a:hover{transform:translateY(-3px);border-color:var(--border-strong);background:var(--surface-2)}
+
+/* ============================================================
+   15. BACK TO TOP
+   ============================================================ */
+#toTop{
+  position:fixed;
+  right:22px;bottom:22px;
+  width:46px;height:46px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);
+  z-index:800;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(14px) scale(.9);
+  transition:opacity .35s var(--ease), transform .35s var(--ease), visibility .35s;
+}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{transform:translateY(-3px);border-color:var(--border-strong)}
+
+/* ============================================================
+   16. SCROLL REVEAL
+   ============================================================ */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+  will-change:opacity, transform;
+}
+.reveal.visible{opacity:1;transform:none}
+
+/* ============================================================
+   17. RESPONSIVE
+   ============================================================ */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1;max-width:520px;margin-inline:auto;width:100%}
+  .mockup{transform:none;animation:none}
+  .hero p.lead{margin-inline:auto}
+  .hero{text-align:center}
+  .hero-cta,.hero-trust{justify-content:center}
+  .panel-grid,.cta-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:860px){
+  .nav-links{
+    position:fixed;
+    top:72px;left:14px;right:14px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+    padding:14px;
+    border-radius:18px;
+    border:1px solid var(--border);
+    background:var(--nav-bg);
+    backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    box-shadow:var(--shadow);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-12px);
+    transition:opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
+  }
+  .nav-links.open{opacity:1;visibility:visible;transform:none}
+  .nav-links a{padding:13px 16px;border-radius:12px;font-size:.98rem}
+  .hamburger{display:block}
+  .nav-cta{display:none}
+}
+
+@media (max-width:620px){
+  .float-badge{display:none}
+  .mock-kpis{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{justify-content:center;text-align:center}
+  .hero-trust{flex-direction:column;gap:10px}
+  section{padding-block:64px}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body id="top">
+
+<!-- ================= PROGRESS BAR ================= -->
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ================= NAVBAR ================= -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo" aria-label="Nova home">
+      <span class="logo-mark">◈</span> Nova
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#showcase">Product</a>
+      <a href="#testimonials">Customers</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀️</button>
+      <a href="#contact" class="btn btn-primary nav-cta">Get started</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="blob b1" aria-hidden="true"></div>
+    <div class="blob b2" aria-hidden="true"></div>
+    <div class="blob b3" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Now in public beta</span>
+        <h1>Ship faster.<br><span class="grad-text">Build better.</span></h1>
+        <p class="lead">
+          Nova unifies your analytics, deploys and feedback into one beautifully fast
+          workspace — so your team spends less time stitching tools together and more
+          time shipping things people love.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Start free trial →</a>
+          <a href="#showcase" class="btn btn-ghost">See it in action</a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="avatars" aria-hidden="true">
+            <span>AK</span><span>MJ</span><span>RS</span><span>LP</span>
+          </div>
+          <div>
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <div>Trusted by <strong>12,400+</strong> product teams</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="float-badge fb-1"><span class="pip"></span> Deploy successful · 42s</div>
+        <div class="float-badge fb-2"><span class="pip"></span> +38% conversion</div>
+
+        <div class="mockup">
+          <div class="mock-top">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="mock-title">Overview</span>
+          </div>
+
+          <div class="mock-kpis">
+            <div class="kpi">
+              <small>Revenue</small>
+              <strong>$48.2k</strong>
+              <span class="up">▲ 12.4%</span>
+            </div>
+            <div class="kpi">
+              <small>Users</small>
+              <strong>9,281</strong>
+              <span class="up">▲ 8.1%</span>
+            </div>
+            <div class="kpi">
+              <small>Uptime</small>
+              <strong>99.99%</strong>
+              <span class="up">▲ 0.2%</span>
+            </div>
+          </div>
+
+          <div class="chart" aria-hidden="true">
+            <div class="bar" style="--h:45%;--d:0s"></div>
+            <div class="bar" style="--h:68%;--d:.06s"></div>
+            <div class="bar" style="--h:38%;--d:.12s"></div>
+            <div class="bar" style="--h:82%;--d:.18s"></div>
+            <div class="bar" style="--h:56%;--d:.24s"></div>
+            <div class="bar" style="--h:95%;--d:.3s"></div>
+            <div class="bar" style="--h:72%;--d:.36s"></div>
+            <div class="bar" style="--h:88%;--d:.42s"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>ACME</span><span>VERTEX</span><span>LUMEN</span><span>ORBITAL</span>
+      <span>NORTHWIND</span><span>PIXELFORGE</span><span>HALCYON</span><span>ZENITH</span>
+      <span>ACME</span><span>VERTEX</span><span>LUMEN</span><span>ORBITAL</span>
+      <span>NORTHWIND</span><span>PIXELFORGE</span><span>HALCYON</span><span>ZENITH</span>
+    </div>
+  </div>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Features</span>
+        <h2>Everything you need, <span class="grad-text">nothing you don't</span></h2>
+        <p>Purpose-built tools that stay out of your way. Fast by default, extensible when you need it.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="card reveal">
+          <div class="card-icon">⚡</div>
+          <h3>Instant deploys</h3>
+          <p>Push to main and go live in seconds with atomic rollbacks and zero-downtime releases.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">📊</div>
+          <h3>Live analytics</h3>
+          <p>Real-time event streams with sub-second dashboards — no more waiting on overnight jobs.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">🔒</div>
+          <h3>Secure by design</h3>
+          <p>SOC 2 Type II, end-to-end encryption, granular roles and full audit trails out of the box.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">🧩</div>
+          <h3>120+ integrations</h3>
+          <p>Connect Slack, GitHub, Linear, Stripe and everything else your stack already runs on.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">🌍</div>
+          <h3>Global edge</h3>
+          <p>Your app served from 38 regions with automatic failover and smart request routing.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">🤖</div>
+          <h3>AI copilot</h3>
+          <p>Summarise feedback, draft release notes and triage bugs with a copilot that knows your data.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="reveal">
+          <div class="stat-value"><span data-count="12400">0</span>+</div>
+          <div class="stat-label">Teams onboard</div>
+        </div>
+        <div class="reveal">
+          <div class="stat-value"><span data-count="99.99">0</span>%</div>
+          <div class="stat-label">Uptime SLA</div>
+        </div>
+        <div class="reveal">
+          <div class="stat-value"><span data-count="38">0</span></div>
+          <div class="stat-label">Edge regions</div>
+        </div>
+        <div class="reveal">
+          <div class="stat-value"><span data-count="4.9">0</span>/5</div>
+          <div class="stat-label">Average rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SHOWCASE / TABS ================= -->
+  <section id="showcase">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Product tour</span>
+        <h2>Built for how <span class="grad-text">your team works</span></h2>
+        <p>Three surfaces, one shared source of truth. Switch tabs to explore.</p>
+      </div>
+
+      <div class="tabs reveal" role="tablist" aria-label="Product surfaces">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="0">Dashboard</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="1">Deployments</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="2">Insights</button>
+      </div>
+
+      <!-- Panel 1 -->
+      <div class="tab-panel active" role="tabpanel">
+        <div class="panel-grid">
+          <div>
+            <h3>One dashboard for the whole product</h3>
+            <p>Bring metrics, releases and customer signal into a single view that updates the moment something happens.</p>
+            <ul class="checklist">
+              <li>Drag-and-drop widgets with saved layouts per team</li>
+              <li>Anomaly alerts pushed straight to Slack</li>
+              <li>Share a live dashboard with a public link</li>
+            </ul>
+          </div>
+          <div class="panel-visual">
+            <div class="mini-row"><span class="mini-dot"></span><b>Active users</b><small>9,281</small></div>
+            <div class="mini-row"><span class="mini-dot" style="background:linear-gradient(135deg,var(--accent-3),#ffb648)"></span><b>Conversion</b><small>6.42%</small></div>
+            <div class="mini-row"><span class="mini-dot" style="background:linear-gradient(135deg,var(--accent-2),var(--accent))"></span><b>Avg. latency</b><small>84 ms</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2 -->
+      <div class="tab-panel" role="tabpanel">
+        <div class="panel-grid">
+          <div>
+            <h3>Deployments you can actually trust</h3>
+            <p>Every release is previewed, tested and reversible. Roll back to any previous build in a single click.</p>
+            <ul class="checklist">
+              <li>Preview URLs for every pull request</li>
+              <li>Automatic canary rollout with health checks</li>
+              <li>Instant rollback with full build history</li>
+            </ul>
+          </div>
+          <div class="panel-visual">
+            <div class="mini-row"><span class="mini-dot" style="background:linear-gradient(135deg,#28c840,var(--accent-2))"></span><b>main · 4f2a1c</b><small>Live</small></div>
+            <div class="mini-row"><span class="mini-dot" style="background:linear-gradient(135deg,var(--accent),var(--accent-2))"></span><b>feat/billing · a91e7b</b><small>Preview</small></div>
+            <div class="mini-row"><span class="mini-dot" style="background:linear-gradient(135deg,var(--muted),var(--border-strong))"></span><b>fix/nav · 2c8d04</b><small>Building</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3 -->
+      <div class="tab-panel" role="tabpanel">
+        <div class="panel-grid">
+          <div>
+            <h3>Insights that answer the next question</h3>
+            <p>Ask in plain language and get charts, not SQL. Funnels, retention and cohorts are one click away.</p>
+            <ul class="checklist">
+              <li>Natural-language querying over your own events</li>
+              <li>Automatic funnel and retention breakdowns</li>
+              <li>Export to CSV, Sheets or the Nova API</li>
+            </ul>
+          </div>
+          <div class="panel-visual">
+            <div class="mini-row"><span class="mini-dot"></span><b>Signup → Activate</b><small>72%</small></div>
+            <div class="mini-row"><span class="mini-dot" style="background:linear-gradient(135deg,var(--accent-2),var(--accent))"></span><b>Activate → Pay</b><small>31%</small></div>
+            <div class="mini-row"><span class="mini-dot" style="background:linear-gradient(135deg,var(--accent-3),var(--accent))"></span><b>30-day retention</b><small>64%</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Customers</span>
+        <h2>Loved by <span class="grad-text">builders</span></h2>
+        <p>Here's what teams say after switching to Nova.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="slider">
+          <div class="slides" id="slides">
+            <div class="slide">
+              <div class="quote-mark">“</div>
+              <blockquote>We cut our deploy time from 14 minutes to under a minute. The rollback button alone has saved us from two very bad Fridays.</blockquote>
+              <div class="who">
+                <div class="avatar">AK</div>
+                <div>
+                  <div class="name">Amara Klein</div>
+                  <div class="role">VP Engineering, Vertex</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="quote-mark">“</div>
+              <blockquote>Nova replaced four separate tools for us. Our team finally looks at the same numbers in the same place — meetings got shorter, honestly.</blockquote>
+              <div class="who">
+                <div class="avatar" style="background:linear-gradient(135deg,var(--accent-2),var(--accent))">MJ</div>
+                <div>
+                  <div class="name">Marcus Juárez</div>
+                  <div class="role">Head of Product, Lumen</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="quote-mark">“</div>
+              <blockquote>The onboarding took an afternoon. A year later we're still finding features that just work the way you'd expect them to.</blockquote>
+              <div class="who">
+                <div class="avatar" style="background:linear-gradient(135deg,var(--accent-3),#ffb648)">RS</div>
+                <div>
+                  <div class="name">Riya Shah</div>
+                  <div class="role">CTO, Northwind Labs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slider-dots" id="sliderDots" aria-label="Testimonial navigation"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, <span class="grad-text">answered</span></h2>
+      </div>
+
+      <div class="faq-wrap">
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            Do I need a credit card to start?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>No. The 14-day trial includes every feature on the Pro plan and never asks for a card. You only pay when you decide to keep going.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            How does migration from my current stack work?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>Our importers cover the most common tools, and every account on an annual plan gets a dedicated migration engineer who does the heavy lifting with you.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            Is my data isolated from other customers?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>Yes. Every workspace runs in its own logically isolated tenant with encryption at rest and in transit. Enterprise plans can request dedicated infrastructure.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            Can I self-host Nova?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>Self-hosting is available for Enterprise customers with a Docker or Kubernetes deployment, plus a signed supply chain and SBOM for every release.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            What happens if I cancel?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>You keep read access to your data for 90 days and can export everything as CSV or JSON at any point. No lock-in, no exit fees.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT / CTA ================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-grid">
+          <div>
+            <span class="eyebrow">Get started</span>
+            <h2>Ready to ship <span class="grad-text">your next big thing?</span></h2>
+            <p>Tell us a little about your team and we'll get you set up with a workspace in under five minutes.</p>
+
+            <ul class="checklist" style="margin-top:8px">
+              <li>Free for 14 days, no card required</li>
+              <li>Full feature access from day one</li>
+              <li>Human support, not a chatbot maze</li>
+            </ul>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="Ada Lovelace" autocomplete="name">
+              <span class="err-msg" data-err="name"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Work email</label>
+              <input type="email" id="email" name="email" placeholder="ada@company.com" autocomplete="email">
+              <span class="err-msg" data-err="email"></span>
+            </div>
+
+            <div class="field">
+              <label for="message">What are you building?</label>
+              <textarea id="message" name="message" placeholder="We're a small team building…"></textarea>
+              <span class="err-msg" data-err="message"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%">Create my workspace →</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="logo"><span class="logo-mark">◈</span> Nova</a>
+        <p>The unified workspace for teams who'd rather ship than coordinate.</p>
+      </div>
+
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#showcase">Tour</a>
+        <a href="#stats">Pricing</a>
+        <a href="#faq">Changelog</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#testimonials">Customers</a>
+        <a href="#contact">Careers</a>
+        <a href="#contact">Contact</a>
+        <a href="#top">Blog</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <a href="#top">Privacy</a>
+        <a href="#top">Terms</a>
+        <a href="#top">Security</a>
+        <a href="#top">Status</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Nova Labs, Inc. All rights reserved.</span>
+      <div class="socials">
+        <a href="#top" aria-label="X">X</a>
+        <a href="#top" aria-label="GitHub">GH</a>
+        <a href="#top" aria-label="LinkedIn">in</a>
+        <a href="#top" aria-label="Discord">DC</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= BACK TO TOP ================= -->
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+(function () {
+  'use strict';
+
+  const root        = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ==========================================================
+     1. THEME TOGGLE (persisted)
+     ========================================================== */
+  const themeToggle = document.getElementById('themeToggle');
+
+  const savedTheme = localStorage.getItem('nova-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  paintThemeIcon();
+
+  themeToggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('nova-theme', next);
+    paintThemeIcon();
+    syncCanvasColors();
+  });
+
+  function paintThemeIcon() {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    themeToggle.textContent = isDark ? '☀️' : '🌙';
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  /* ==========================================================
+     2. NAVBAR: scrolled state + mobile menu + progress bar
+     ========================================================== */
+  const nav        = document.getElementById('nav');
+  const hamburger  = document.getElementById('hamburger');
+  const navLinks   = document.getElementById('navLinks');
+  const progress   = document.getElementById('progress');
+  const toTop      = document.getElementById('toTop');
+
+  let ticking = false;
+
+  function onScroll() {
+    const y = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? (y / docH) * 100 : 0;
+
+    progress.style.width = pct + '%';
+    nav.classList.toggle('scrolled', y > 12);
+    toTop.classList.toggle('show', y > 480);
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+
+  onScroll();
+
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    hamburger.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
+
+  navLinks.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') {
+      navLinks.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  /* ==========================================================
+     3. SCROLL REVEAL (IntersectionObserver, staggered)
+     ========================================================== */
+  const revealEls = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const revealObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        // Stagger siblings inside the same parent grid
+        const siblings = Array.from(entry.target.parentElement.children)
+          .filter((el) => el.classList.contains('reveal'));
+        const idx = Math.max(0, siblings.indexOf(entry.target));
+        entry.target.style.transitionDelay = Math.min(idx * 80, 400) + 'ms';
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    revealEls.forEach((el) => revealObs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('visible'));
+  }
+
+  /* ==========================================================
+     4. ANIMATED COUNTERS
+     ========================================================== */
+  const counters = document.querySelectorAll('[data-count]');
+
+  function animateCount(el) {
+    const raw      = el.dataset.count;
+    const target   = parseFloat(raw);
+    const decimals = (raw.split('.')[1] || '').length;
+    const duration = 1700;
+    const start    = performance.now();
+
+    function step(now) {
+      const p    = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3); // easeOutCubic
+      el.textContent = (target * ease).toFixed(decimals);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(decimals);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const countObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateCount(entry.target);
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((c) => countObs.observe(c));
+  } else {
+    counters.forEach((c) => {
+      const raw = c.dataset.count;
+      c.textContent = (raw.split('.')[1] ? parseFloat(raw).toFixed(raw.split('.')[1].length) : raw);
+    });
+  }
+
+  /* ==========================================================
+     5. TABS
+     ========================================================== */
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabPanels  = document.querySelectorAll('.tab-panel');
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const index = Number(btn.dataset.tab);
+
+      tabButtons.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+
+      tabPanels.forEach((panel, i) => {
+        panel.classList.toggle('active', i === index);
+      });
+    });
+  });
+
+  /* ==========================================================
+     6. FAQ ACCORDION
+     ========================================================== */
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach((item) => {
+    const question = item.querySelector('.faq-q');
+    const answer   = item.querySelector('.faq-a');
+
+    question.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      faqItems.forEach((other) => {
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+        other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+
+      // Open the clicked one (if it was closed)
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        question.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Keep open panels sized correctly on resize
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.faq-item.open .faq-a').forEach((a) => {
+      a.style.maxHeight = a.scrollHeight + 'px';
+    });
+  });
+
+  /* ==========================================================
+     7. TESTIMONIAL SLIDER
+     ========================================================== */
+  const slidesEl = document.getElementById('slides');
+  const dotsWrap = document.getElementById('sliderDots');
+
+  if (slidesEl && dotsWrap) {
+    const slides  = slidesEl.children.length;
+    const slider  = slidesEl.parentElement;
+    let current   = 0;
+    let autoplay  = null;
+
+    // Build dots
+    for (let i = 0; i < slides; i++) {
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        goTo(i);
+        restartAutoplay();
+      });
+      dotsWrap.appendChild(dot);
+    }
+
+    const dots = Array.from(dotsWrap.children);
+
+    function goTo(index) {
+      current = (index + slides) % slides;
+      slidesEl.style.transform = 'translateX(-' + current * 100 + '%)';
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function startAutoplay() {
+      if (reduceMotion) return;
+      autoplay = setInterval(() => goTo(current + 1), 6000);
+    }
+    function stopAutoplay() {
+      clearInterval(autoplay);
+      autoplay = null;
+    }
+    function restartAutoplay() {
+      stopAutoplay();
+      startAutoplay();
+    }
+
+    slider.addEventListener('mouseenter', stopAutoplay);
+    slider.addEventListener('mouseleave', startAutoplay);
+
+    // Basic swipe support
+    let startX = 0;
+    slider.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      stopAutoplay();
+    }, { passive: true });
+
+    slider.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 45) goTo(current + (dx < 0 ? 1 : -1));
+      startAutoplay();
+    }, { passive: true });
+
+    startAutoplay();
+  }
+
+  /* ==========================================================
+     8. CONTACT FORM VALIDATION
+     ========================================================== */
+  const form   = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+
+  if (form) {
+    const emailRe = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+
+    function setError(fieldName, message) {
+      const input = form.querySelector('#' + fieldName);
+      const wrap  = input.closest('.field');
+      const msg   = form.querySelector('[data-err="' + fieldName + '"]');
+      wrap.classList.toggle('error', Boolean(message));
+      msg.textContent = message || '';
+      return !message;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name    = form.name.value.trim();
+      const email   = form.email.value.trim();
+      const message = form.message.value.trim();
+
+      let ok = true;
+      ok = setError('name', name.length < 2 ? 'Please enter your name.' : '') && ok;
+      ok = setError('email', !emailRe.test(email) ? 'Please enter a valid email address.' : '') && ok;
+      ok = setError('message', message.length < 10 ? 'Tell us a little more (10+ characters).' : '') && ok;
+
+      if (!ok) {
+        status.textContent = '';
+        status.classList.remove('show');
+        return;
+      }
+
+      const btn = form.querySelector('button[type="submit"]');
+      const original = btn.textContent;
+      btn.textContent = 'Creating…';
+      btn.disabled = true;
+
+      // Simulated async request
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.disabled = false;
+        form.reset();
+        status.textContent = '✓ Thanks, ' + name.split(' ')[0] + '! Your workspace is being prepared — check your inbox.';
+        status.classList.add('show');
+        setTimeout(() => status.classList.remove('show'), 7000);
+      }, 1100);
+    });
+
+    // Live clear errors while typing
+    form.querySelectorAll('input, textarea').forEach((input) => {
+      input.addEventListener('input', () => {
+        const wrap = input.closest('.field');
+        if (wrap.classList.contains('error')) {
+          wrap.classList.remove('error');
+          const msg = wrap.querySelector('.err-msg');
+          if (msg) msg.textContent = '';
+        }
+      });
+    });
+  }
+
+  /* ==========================================================
+     9. HERO PARTICLE CANVAS
+     ========================================================== */
+  const canvas = document.getElementById('heroCanvas');
+
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+    let W = 0, H = 0, dpr = 1;
+    let rafId = null;
+    let dotRGB = '140,120,255';
+
+    function syncCanvasColors() {
+      const isLight = root.getAttribute('data-theme') === 'light';
+      dotRGB = isLight ? '84,66,190' : '148,128,255';
+    }
+    syncCanvasColors();
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      canvas.width  = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      build();
+    }
+
+    function build() {
+      const count = Math.min(80, Math.max(18, Math.round((W * H) / 15000)));
+      dots = Array.from({ length: count }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        r: Math.random() * 1.5 + 0.6
+      }));
+    }
+
+    const LINK_DIST = 130;
+
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        d.x += d.vx;
+        d.y += d.vy;
+
+        if (d.x < 0 || d.x > W) d.vx *= -1;
+        if (d.y < 0 || d.y > H) d.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + dotRGB + ',0.75)';
+        ctx.fill();
+
+        for (let j = i + 1; j < dots.length; j++) {
+          const o = dots[j];
+          const dx = d.x - o.x;
+          const dy = d.y - o.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < LINK_DIST) {
+            ctx.beginPath();
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(o.x, o.y);
+            ctx.strokeStyle = 'rgba(' + dotRGB + ',' + ((1 - dist / LINK_DIST) * 0.26).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function start() {
+      if (rafId !== null) return;
+      if (reduceMotion) {
+        // Draw a single static frame
+        ctx.clearRect(0, 0, W, H);
+        dots.forEach((d) => {
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + dotRGB + ',0.6)';
+          ctx.fill();
+        });
+        return;
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function stop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    // Debounced resize
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 180);
+    });
+
+    // Pause when hero is off-screen (saves CPU/battery)
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) start();
+          else stop();
+        });
+      }, { threshold: 0 }).observe(canvas);
+    }
+
+    resize();
+    start();
+  }
+
+  /* ==========================================================
+     10. MISC
+     ========================================================== */
+  // Dynamic copyright year
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && navLinks.classList.contains('open')) {
+      navLinks.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Escape closes the mobile menu
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+      navLinks.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.focus();
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
